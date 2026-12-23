@@ -12,7 +12,7 @@ pnpm build    # type-checks, then writes dist/
 
 | Path | What |
 | --- | --- |
-| `src/config.ts` | The docs and GitHub addresses. The docs are HTTP only for now: change `DOCS` when they get a certificate. |
+| `src/config.ts` | The docs and GitHub addresses. |
 | `src/components/` | One file per section, with its styles. |
 | `src/scene/` | The 3D scene. `kit.ts` has the shapes, `props.ts` the machines, `hero.ts` and `journey.ts` the two sets, `stage.ts` the camera, light and loop. |
 | `src/scripts/` | The canvas demo and the passport. |
@@ -31,4 +31,4 @@ The display face is Archivo (OFL), cut down to one width and the Latin character
 
 ## Deploy
 
-Every push to `main` is published to GitHub Pages by `.github/workflows/pages.yml`. The workflow reads the address from the repository's Pages settings, so moving to a custom domain needs no change here.
+Every push to `main` is published to GitHub Pages by `.github/workflows/pages.yml`. The workflow reads the address from the repository's Pages settings, so moving to another domain needs no change here, only a new run: the paths are set at build time.
