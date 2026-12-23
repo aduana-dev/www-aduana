@@ -1,0 +1,215 @@
+---
+import { docs } from "../config"
+import Command from "./Command.astro"
+import Mark from "./Mark.astro"
+
+const changes = [
+  ["api", "image", "1.4.2", "1.5.0"],
+  ["api", "instances", "2", "3"],
+  ["worker", "LOG_LEVEL", "debug", "info"],
+]
+---
+
+<section class="claude" id="claude">
+  <div class="copy">
+    <h2>Claude fills in the form. You stamp it.</h2>
+    <p>
+      Connect Claude Code and ask it to add an app, find out why one is failing, or deploy. It works as you, with your
+      permissions. Before anything ships, it has to show you the full list of changes.
+    </p>
+    <Command label="Connect Claude Code" code="claude mcp add --transport http aduana https://aduana.example.com/mcp" />
+    <a class="link" href={docs("user-guide/connect-claude-code/")}>What Claude can and can’t do</a>
+  </div>
+
+  <div class="scene" data-form>
+    <div class="paper" data-flavour="latte">
+      <h3>Changes to deploy</h3>
+      <p>Shop, staging. Filled in by Claude Code for maya.</p>
+      <table>
+        <thead><tr><th scope="col">App</th><th scope="col">Setting</th><th scope="col">Now</th><th scope="col">Next</th></tr></thead>
+        <tbody>
+          {changes.map(([app, what, from, to]) => <tr><td>{app}</td><td>{what}</td><td>{from}</td><td>{to}</td></tr>)}
+        </tbody>
+      </table>
+      <div class="sign">
+        <button type="button" data-agree>Agree and deploy</button>
+        <p aria-live="polite" data-say>Nothing has shipped yet.</p>
+      </div>
+      <Mark class="ink" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .claude {
+    --code-bg: #11111b;
+    --code-ink: #cdd6f4;
+    --link: #11111b;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem clamp(2rem, 6vw, 7rem);
+    align-items: center;
+    padding: clamp(6rem, 18vh, 11rem) var(--gutter);
+    background: #89b4fa;
+    color: #11111b;
+    overflow: clip;
+  }
+  .copy {
+    min-width: 0;
+  }
+  .copy > p {
+    margin: 1.3rem 0 1.8rem;
+    color: #1e1e2e;
+  }
+  .copy > .link {
+    margin-top: 1.4rem;
+  }
+  .scene {
+    perspective: 1500px;
+  }
+  .paper {
+    position: relative;
+    max-width: 35rem;
+    margin-inline: auto;
+    padding: clamp(1.4rem, 3vw, 2.4rem);
+    transform: rotateX(10deg) rotateY(-16deg) rotateZ(3deg);
+    background: #fbfbfd;
+    box-shadow:
+      1px 1px 0 #ccd0da,
+      5px 6px 0 -1px #e6e9ef,
+      6px 7px 0 -1px #bcc0cc,
+      10px 12px 0 -2px #dce0e8,
+      40px 60px 70px -10px rgb(24 47 107 / 0.5);
+    transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .paper:hover,
+  .paper:focus-within {
+    transform: rotateX(8deg) rotateY(-6deg) rotateZ(1deg);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scene {
+        animation: slide linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+      }
+    }
+  }
+  @keyframes slide {
+    from {
+      transform: translate(30%, 12%) rotate(16deg);
+    }
+  }
+  h3 {
+    font: 700 1.7rem/1.2 var(--display);
+  }
+  .paper > p {
+    margin: 0.3rem 0 1.4rem;
+    color: var(--subtext);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 500 0.875rem/1.4 var(--mono);
+    letter-spacing: -0.02em;
+  }
+  th {
+    padding: 0.45rem 0.5rem 0.45rem 0;
+    color: var(--subtext);
+    font: 500 0.85rem/1.4 var(--sans);
+    letter-spacing: 0;
+    text-align: left;
+  }
+  td {
+    padding: 0.7rem 0.5rem 0.7rem 0;
+    border-top: 1px solid var(--surface0);
+  }
+  td:nth-child(3) {
+    color: #b20d31;
+    text-decoration: line-through;
+  }
+  td:nth-child(4) {
+    color: #2c7a1d;
+    font-weight: 650;
+  }
+  .sign {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.1rem;
+    min-height: 7.5rem;
+    margin-top: 0.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--surface0);
+  }
+  .sign p {
+    margin: 0;
+    font-weight: 550;
+    max-width: 10.5rem;
+  }
+  .sign button {
+    padding: 0.8rem 1.15rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--blue);
+    color: #fff;
+    font: 600 1rem/1.1 var(--sans);
+    cursor: pointer;
+    box-shadow: 0 4px 0 #14469f;
+  }
+  .sign button:hover {
+    background: #1553d6;
+  }
+  .sign button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .sign button:active {
+    translate: 0 3px;
+    box-shadow: 0 1px 0 #14469f;
+  }
+  .paper :global(.ink) {
+    position: absolute;
+    right: 3%;
+    bottom: 0.7rem;
+    width: 9.5rem;
+    opacity: 0;
+    transform: translateZ(300px) scale(1.7);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .scene[data-stamped] :global(.ink) {
+    opacity: 0.92;
+    transform: none;
+    transition:
+      transform 0.2s cubic-bezier(0.7, 0, 1, 0.7),
+      opacity 0.1s;
+  }
+  .scene[data-stamped] .paper {
+    animation: thud 0.28s 0.19s;
+  }
+  @keyframes thud {
+    30% {
+      translate: 0 7px;
+      scale: 0.985;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .claude {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .paper {
+      transform: rotateX(8deg) rotateY(-6deg) rotateZ(1.5deg);
+    }
+    .paper :global(.ink) {
+      width: 6.5rem;
+    }
+    table {
+      font-size: 0.8rem;
+    }
+  }
+</style>

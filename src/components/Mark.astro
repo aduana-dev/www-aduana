@@ -1,0 +1,14 @@
+---
+// The clearance stamp, drawn as in the app's brand.tsx. Colours come from --blue and --text,
+// so it is logo-dark.svg in Mocha and logo-light.svg in Latte.
+const { class: className } = Astro.props
+---
+
+<svg viewBox="0 0 48 48" aria-hidden="true" class={className}>
+  <g transform="rotate(-10 24 24)" fill="none" stroke-linecap="round">
+    <circle cx="24" cy="24" r="20.5" stroke="var(--blue)" stroke-width="3"></circle>
+    <circle cx="24" cy="24" r="15.5" stroke="var(--blue)" stroke-width="1.8" stroke-dasharray="0.01 3.735"></circle>
+    <circle cx="24" cy="24" r="6" stroke="var(--text)" stroke-width="3.2"></circle>
+    <path d="M30 18V30" stroke="var(--text)" stroke-width="3.2"></path>
+  </g>
+</svg>

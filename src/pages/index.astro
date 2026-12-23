@@ -1,0 +1,70 @@
+---
+import geistUrl from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url"
+import monoUrl from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url"
+import displayUrl from "../assets/fonts/archivo-aduana.woff2?url"
+import Canvas from "../components/Canvas.astro"
+import Claude from "../components/Claude.astro"
+import Floors from "../components/Floors.astro"
+import Hero from "../components/Hero.astro"
+import Install from "../components/Install.astro"
+import Journey from "../components/Journey.astro"
+import Mark from "../components/Mark.astro"
+import Passport from "../components/Passport.astro"
+import { docs, GITHUB } from "../config"
+import "../styles/global.css"
+
+const title = "aduana: every deploy clears customs"
+const description =
+  "A self-hosted developer platform. Draw your apps on a canvas and press Deploy. aduana scans the image, gets the sign-off, seals it, and hands it to your cluster."
+const image = new URL("/og.jpg", Astro.site)
+
+const face = (name: string, url: string, weight: string) =>
+  `@font-face{font-family:"${name}";src:url(${url}) format("woff2");font-weight:${weight};font-display:swap}`
+const faces = face("Geist", geistUrl, "100 900") + face("Geist Mono", monoUrl, "100 900") + face("Archivo Aduana", displayUrl, "500 800")
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1e1e2e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={displayUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={faces}></style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="brand" href="#top"><Mark />aduana</a>
+      <nav aria-label="Main">
+        <a href="#canvas">Canvas</a>
+        <a href={docs()}>Docs</a>
+        <a href={GITHUB}>GitHub</a>
+      </nav>
+    </header>
+    <main id="main">
+      <Hero />
+      <Canvas />
+      <Journey />
+      <Passport />
+      <Floors />
+      <Claude />
+      <Install />
+    </main>
+    <script>
+      import "../scripts/page"
+    </script>
+  </body>
+</html>

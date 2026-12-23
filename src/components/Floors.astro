@@ -1,0 +1,170 @@
+---
+import { docs } from "../config"
+
+const apps = ["web", "api", "worker", "redis"]
+const floors = [
+  { name: "staging", url: "shop.apps.example.com", built: "" },
+  { name: "staging-pr-41", url: "shop-pr-41.apps.example.com", built: "worker" },
+  { name: "staging-pr-42", url: "shop-pr-42.apps.example.com", built: "web" },
+  { name: "staging-pr-45", url: "shop-pr-45.apps.example.com", built: "api" },
+]
+---
+
+<section class="floors" data-flavour="latte">
+  <div class="copy">
+    <h2>Open a pull request, get another floor.</h2>
+    <p>
+      Each open pull request can have its own copy of an environment, with its own URLs. The apps it changes are built from
+      its branch, and the rest run what staging runs. Merge it and the floor is gone.
+    </p>
+    <a class="link" href={docs("user-guide/pr-environments/")}>Set up PR environments</a>
+  </div>
+  <div class="scene" role="img" aria-label="Three pull request environments stacked above staging. In each, one app is built from the pull request's branch.">
+    <div class="tower">
+      {
+        floors.map((f, i) => (
+          <div class="floor" style={`--i:${i}`}>
+            {apps.map((a) => <span class:list={["block", { built: a === f.built }]}>{a}</span>)}
+            <p><b>{f.name}</b>{f.url}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .floors {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 3rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding: clamp(3rem, 8vh, 6rem) var(--gutter) clamp(6rem, 18vh, 12rem);
+    overflow: clip;
+  }
+  .copy p {
+    margin: 1.2rem 0 1.6rem;
+  }
+  .scene {
+    --size: min(24rem, 62vw);
+    --rise: calc(var(--size) * 0.47);
+    display: grid;
+    place-items: end center;
+    height: calc(var(--size) * 2.25);
+    padding-bottom: calc(var(--size) * 0.06);
+    perspective: 2600px;
+    view-timeline: --tower;
+  }
+  .tower {
+    width: var(--size);
+    aspect-ratio: 1;
+    transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(-42deg);
+  }
+  .floor {
+    --lift: calc(var(--i) * var(--rise));
+    --edge: var(--surface1);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template: 1fr 1fr auto / 1fr 1fr;
+    gap: 8%;
+    padding: 9% 8% 4%;
+    transform-style: preserve-3d;
+    transform: translateZ(var(--lift));
+    background: var(--mantle);
+    outline: 2px solid var(--edge);
+    box-shadow:
+      -3px 3px 0 var(--edge),
+      -7px 7px 0 var(--surface0);
+  }
+  .floor:first-child {
+    background: var(--crust);
+    box-shadow:
+      -3px 3px 0 var(--edge),
+      -12px 12px 0 var(--surface1),
+      -50px 50px 70px rgb(76 79 105 / 0.35);
+  }
+  .floor p {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--subtext);
+    font: 500 0.78rem/1.4 var(--mono);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .floor b {
+    display: block;
+    color: var(--text);
+    font: 700 1.3rem/1.25 var(--display);
+    letter-spacing: 0;
+  }
+  .block {
+    --z: 30px;
+    --c: var(--surface1);
+    position: relative;
+    display: grid;
+    place-items: center;
+    transform-style: preserve-3d;
+    transform: translateZ(var(--z));
+    background: var(--c);
+    color: var(--text);
+    font: 700 1.05rem/1 var(--display);
+  }
+  .block::before,
+  .block::after {
+    content: "";
+    position: absolute;
+  }
+  .block::before {
+    inset: 100% 0 auto;
+    height: var(--z);
+    transform-origin: top;
+    transform: rotateX(-90deg);
+    background: color-mix(in oklab, var(--c) 82%, #4c4f69);
+  }
+  .block::after {
+    inset: 0 100% 0 auto;
+    width: var(--z);
+    transform-origin: right;
+    transform: rotateY(-90deg);
+    background: color-mix(in oklab, var(--c) 66%, #4c4f69);
+  }
+  .built {
+    --c: #fab387;
+    --z: 46px;
+    color: #11111b;
+  }
+  .floor:nth-child(3) .built { --c: #a6e3a1; }
+  .floor:nth-child(4) .built { --c: #cba6f7; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .floor {
+        animation: rise linear both;
+        animation-timeline: --tower;
+        animation-range: entry calc(30% + var(--i) * 12%) cover calc(26% + var(--i) * 6%);
+      }
+      .tower {
+        animation: swing linear both;
+        animation-timeline: --tower;
+      }
+    }
+  }
+  @keyframes rise {
+    from { transform: translateZ(calc(var(--i) * 5px)); }
+  }
+  .floor:first-child {
+    animation: none;
+  }
+  @keyframes swing {
+    from { transform: rotateX(62deg) rotateZ(-62deg); }
+    to { transform: rotateX(54deg) rotateZ(-28deg); }
+  }
+
+  @media (max-width: 1000px) {
+    .floors {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

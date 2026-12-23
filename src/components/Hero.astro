@@ -1,0 +1,66 @@
+---
+import { docs } from "../config"
+---
+
+<section class="hero" data-scene="hero" id="top">
+  <div class="copy">
+    <h1>Every deploy clears customs.</h1>
+    <p>
+      aduana is a developer platform you host yourself. Your team draws its apps on a canvas and presses Deploy. aduana
+      scans the image, gets the sign-off, seals it, and hands it to your cluster.
+    </p>
+    <div class="actions">
+      <a class="button" href="#install">Run it locally</a>
+      <a class="link" href={docs("overview/what-is-aduana/")}>Read the docs</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: end;
+    min-height: max(100svh, 40rem);
+    padding: 7rem var(--gutter) clamp(2rem, 7svh, 4.5rem);
+    cursor: pointer;
+  }
+  .copy {
+    max-width: 50rem;
+    cursor: auto;
+  }
+  h1 {
+    max-width: 9em;
+    font-size: clamp(3.1rem, 6.6vw, 6.6rem);
+  }
+  p {
+    max-width: 34rem;
+    margin-top: 1.4rem;
+    font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem 1.8rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      min-height: 100svh;
+      padding-top: 46svh;
+    }
+    /* The scene runs behind the text here, so the floor fades up to the page colour under it. */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 36svh 0 0;
+      background: linear-gradient(transparent, var(--base) 26%);
+      pointer-events: none;
+    }
+    .copy {
+      position: relative;
+    }
+  }
+</style>

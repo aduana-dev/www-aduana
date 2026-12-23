@@ -1,0 +1,223 @@
+:root {
+  color-scheme: dark;
+  --sans: "Geist", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+  --display: "Archivo Aduana", "Geist", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+
+  /* Catppuccin Mocha */
+  --crust: #11111b;
+  --mantle: #181825;
+  --base: #1e1e2e;
+  --surface0: #313244;
+  --surface1: #45475a;
+  --surface2: #585b70;
+  --overlay0: #6c7086;
+  --subtext: #bac2de;
+  --text: #cdd6f4;
+  --blue: #89b4fa;
+  --sapphire: #74c7ec;
+  --green: #a6e3a1;
+  --red: #f38ba8;
+}
+/* Catppuccin Latte. Inks are a step darker than the flavour's own where small text needs the contrast. */
+[data-flavour="latte"] {
+  color-scheme: light;
+  --crust: #dce0e8;
+  --mantle: #e6e9ef;
+  --base: #eff1f5;
+  --surface0: #ccd0da;
+  --surface1: #bcc0cc;
+  --surface2: #acb0be;
+  --overlay0: #9ca0b0;
+  --subtext: #5c5f77;
+  --text: #4c4f69;
+  --blue: #1e66f5;
+  --mauve: #8839ef;
+  --green: #2c7a1d;
+  --peach: #b8470a;
+  --red: #d20f39;
+  background: var(--base);
+  color: var(--text);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(2.4rem, 4.8vw, 4.6rem);
+}
+p {
+  max-width: 34rem;
+  color: var(--subtext);
+  text-wrap: pretty;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+::selection {
+  background: #1e66f5;
+  color: #fff;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+[data-ready] #scene {
+  opacity: 1;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+.brand svg {
+  width: 2.35rem;
+  translate: 0 0.05em;
+}
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem var(--gutter);
+  background: var(--base);
+}
+.top nav {
+  display: flex;
+  gap: clamp(1rem, 2.4vw, 2.2rem);
+}
+.top nav a {
+  padding-block: 0.5rem;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+.top nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Presses in like the stamp does. */
+.button {
+  display: inline-block;
+  padding: 0.95rem 1.4rem;
+  border-radius: 10px;
+  background: #89b4fa;
+  color: #11111b;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #4a6ea9;
+  transition:
+    translate 0.12s,
+    box-shadow 0.12s,
+    background 0.12s;
+}
+.button:hover {
+  background: #a3c5fb;
+}
+.button:active {
+  translate: 0 4px;
+  box-shadow: 0 1px 0 #4a6ea9;
+}
+.link {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: var(--link, var(--text));
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  z-index: 9;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--base);
+}
+
+/* Without WebGL, a still of the opening scene. */
+@media (min-width: 801px) {
+  [data-flat] .hero {
+    background: url("/scene.avif") right center / cover no-repeat;
+  }
+}
+
+@media (max-width: 560px) {
+  .top nav a:first-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

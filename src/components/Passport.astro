@@ -1,0 +1,359 @@
+---
+import { docs } from "../config"
+import Mark from "./Mark.astro"
+
+// Each leaf turns as one piece, so it holds the page on its front and the one on its back.
+const revisions = [
+  { n: 11, what: "image 1.3.0", by: "Deployed by maya", ok: "Approved by leo", day: "02 Dec 2026", ink: "blue", shape: "round" },
+  { n: 12, what: "instances 1 to 2", by: "Deployed by leo", ok: "Approved by maya", day: "04 Dec 2026", ink: "mauve", shape: "box" },
+  { n: 13, what: "image 1.4.2", by: "Deployed by maya", ok: "Approved by leo", day: "09 Dec 2026", ink: "green", shape: "oval" },
+  { n: 14, what: "LOG_LEVEL info", by: "Deployed by sam", ok: "Approved by leo", day: "11 Dec 2026", ink: "peach", shape: "box" },
+  { n: 15, what: "image 1.5.0", by: "Deployed by sam", ok: "Approved by maya", day: "15 Dec 2026", ink: "red", shape: "round" },
+]
+const [r11, r12, r13, r14, r15] = revisions
+const leaves = [
+  ["cover", "identity"],
+  [r11, r12],
+  [r13, r14],
+] as const
+type Page = (typeof leaves)[number][number]
+const isRevision = (p: Page): p is typeof r11 => typeof p === "object"
+---
+
+<section class="passport" data-flavour="latte" id="history">
+  <div class="scene" data-passport data-at="0">
+    <div class="book">
+      <div class="page last">
+        <div class:list={["visa", r15!.shape]} style={`--ink:var(--${r15!.ink})`}>
+          <b>r{r15!.n}</b><span>{r15!.what}</span><span>{r15!.by}</span><span>{r15!.ok}</span><time>{r15!.day}</time>
+        </div>
+        <div class="visa box restored" style="--ink:var(--blue)">
+          <b>r16</b><span>r13 restored</span><span>Image, settings and secrets</span>
+        </div>
+      </div>
+      {
+        leaves.map((faces, i) => (
+          <div class="leaf" style={`--i:${i}`}>
+            {faces.map((face, side) => (
+              <div class:list={["page", side ? "back" : "front", !isRevision(face) && face]}>
+                {face === "cover" && (
+                  <>
+                    <Mark class="emblem" />
+                    <strong>api</strong>
+                    <span>shop, staging</span>
+                  </>
+                )}
+                {face === "identity" && (
+                  <>
+                    <div class="photo" aria-hidden="true"><i /></div>
+                    <dl>
+                      <dt>Name</dt><dd>api</dd>
+                      <dt>Source</dt><dd>ghcr.io/acme/api</dd>
+                      <dt>Owner</dt><dd>maya</dd>
+                    </dl>
+                    <p class="mrz" aria-hidden="true">P&lt;ADUANA&lt;&lt;API&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br />SHOP&lt;STAGING&lt;&lt;R15&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+                  </>
+                )}
+                {isRevision(face) && (
+                  <div class:list={["visa", face.shape]} style={`--ink:var(--${face.ink});--turn:${(face.n * 5) % 13 - 7}deg`}>
+                    <b>r{face.n}</b><span>{face.what}</span><span>{face.by}</span><span>{face.ok}</span><time>{face.day}</time>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="turn">
+      <button type="button" data-turn="-1" aria-label="Previous pages">Back</button>
+      <button type="button" data-rollback>Roll back to r13</button>
+      <button type="button" data-turn="1" aria-label="Next pages">Next</button>
+    </div>
+    <p class="sr" aria-live="polite" data-say></p>
+  </div>
+
+  <div class="copy">
+    <h2>Every app carries its papers.</h2>
+    <p>
+      Each edit is a revision, stamped with who made it and who approved it. Any of them can come back, with the image,
+      settings and secrets it had.
+    </p>
+    <p>
+      Every action, allowed or denied, also lands in an audit log chained so that tampering shows.
+    </p>
+    <a class="link" href={docs("user-guide/deployments/")}>How rollbacks work</a>
+  </div>
+</section>
+
+<style>
+  .passport {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 4rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding: clamp(6rem, 18vh, 12rem) var(--gutter);
+    overflow: clip;
+  }
+  .copy p {
+    margin-top: 1.2rem;
+  }
+  .copy .link {
+    margin-top: 1.6rem;
+  }
+
+  .scene {
+    --w: min(19.5rem, 23vw);
+    perspective: 1700px;
+  }
+  .book {
+    position: relative;
+    width: var(--w);
+    height: calc(var(--w) * 1.38);
+    margin-left: calc(50% - var(--w) / 2);
+    transform-style: preserve-3d;
+    transform: rotateX(34deg) rotateZ(-9deg);
+    transition: margin 0.9s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  .scene:not([data-at="0"]) .book {
+    margin-left: 50%;
+  }
+  .leaf,
+  .last {
+    position: absolute;
+    inset: 0;
+  }
+  .leaf {
+    transform-style: preserve-3d;
+    transform-origin: left;
+    /* Leaves rest on each other: the pile on the right counts down, the one on the left up. */
+    transform: translateZ(calc((4 - var(--i)) * 2px));
+    transition: transform 1s cubic-bezier(0.55, 0.05, 0.25, 1);
+  }
+  .leaf[data-turned] {
+    transform: translateZ(calc((1 + var(--i)) * 2px)) rotateY(-180deg);
+  }
+  .page {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.1rem;
+    border-radius: 3px 14px 14px 3px;
+    background:
+      repeating-radial-gradient(circle at 20% 110%, transparent 0 9px, rgb(30 102 245 / 0.07) 9px 10px),
+      repeating-radial-gradient(circle at 110% 0, transparent 0 11px, rgb(136 57 239 / 0.06) 11px 12px),
+      #fbfbfd;
+    box-shadow: inset 26px 0 30px -26px rgb(76 79 105 / 0.55);
+    backface-visibility: hidden;
+  }
+  .back {
+    transform: rotateY(180deg);
+    border-radius: 14px 3px 3px 14px;
+    box-shadow: inset -26px 0 30px -26px rgb(76 79 105 / 0.55);
+  }
+  .last {
+    grid-template-rows: 1fr 1fr;
+    box-shadow:
+      inset 26px 0 30px -26px rgb(76 79 105 / 0.55),
+      -4px 5px 0 #1a4fb8,
+      -40px 60px 60px -10px rgb(76 79 105 / 0.38);
+  }
+
+  .cover {
+    --blue: #89b4fa;
+    --text: #cdd6f4;
+    align-content: center;
+    gap: 0.4rem;
+    background: #1b3f8f;
+    color: #cdd6f4;
+    box-shadow:
+      inset 10px 0 0 -4px rgb(17 17 27 / 0.25),
+      inset 0 0 0 1px rgb(137 180 250 / 0.25);
+  }
+  .cover :global(.emblem) {
+    width: 56%;
+    margin-bottom: 1rem;
+  }
+  .cover strong {
+    font: 700 2.4rem/1 var(--display);
+  }
+  .identity {
+    grid-template-columns: 38% 1fr;
+    align-content: center;
+    gap: 1.4rem 1.1rem;
+    box-shadow:
+      inset -26px 0 30px -26px rgb(76 79 105 / 0.55),
+      4px 5px 0 #1a4fb8;
+  }
+  .photo {
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 0.8;
+    background: #dce0e8;
+    perspective: 300px;
+  }
+  .photo i {
+    width: 64%;
+    aspect-ratio: 1.6;
+    background: repeating-linear-gradient(90deg, #fab387 0 5px, #e79a6b 5px 8px);
+    box-shadow:
+      inset 0 0 0 3px #d98a5b,
+      6px 6px 0 #bcc0cc;
+    transform: rotate(-4deg);
+  }
+  dl {
+    justify-self: start;
+    margin: 0;
+    font-size: 0.875rem;
+  }
+  dt {
+    color: var(--subtext);
+  }
+  dd {
+    margin: 0 0 0.6rem;
+    font-weight: 600;
+  }
+  .mrz {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    overflow: hidden;
+    margin: 0;
+    color: var(--text);
+    font: 500 0.8rem/1.6 var(--mono);
+    white-space: nowrap;
+  }
+
+  .visa {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    width: 84%;
+    padding: 1.2rem 1rem;
+    rotate: var(--turn, -6deg);
+    border: 3px solid;
+    color: var(--ink);
+    font-size: 0.85rem;
+    font-weight: 550;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .visa b {
+    font: 800 2.2rem/1.1 var(--display);
+  }
+  .visa time {
+    margin-top: 0.3rem;
+    font: 500 0.8rem/1.4 var(--mono);
+  }
+  .round {
+    width: 13.4rem;
+    max-width: 96%;
+    padding: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    outline: 1.5px dotted;
+    outline-offset: -11px;
+  }
+  .oval {
+    padding-block: 2.2rem;
+    border-radius: 50%;
+  }
+  .box {
+    border-radius: 6px;
+    outline: 1px solid;
+    outline-offset: -8px;
+  }
+  .last .round {
+    width: 11rem;
+  }
+  .restored {
+    opacity: 0;
+    scale: 2.2;
+    rotate: 5deg;
+  }
+  .scene[data-restored] .restored {
+    opacity: 1;
+    scale: 1;
+    transition:
+      scale 0.22s cubic-bezier(0.6, 0, 1, 0.6),
+      opacity 0.08s;
+  }
+
+  .turn {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 3.75rem;
+  }
+  .turn button {
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 9px;
+    background: var(--surface0);
+    color: var(--text);
+    font: 600 0.95rem/1.1 var(--sans);
+    cursor: pointer;
+  }
+  .turn button:hover {
+    background: var(--surface1);
+  }
+  .turn button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .turn [data-rollback] {
+    background: var(--blue);
+    color: #fff;
+  }
+  .turn [data-rollback]:hover {
+    background: #1553d6;
+  }
+
+  @media (max-width: 1100px) {
+    .passport {
+      grid-template-columns: 1fr;
+    }
+    .copy {
+      order: -1;
+    }
+    .scene {
+      --w: min(19.5rem, 43vw);
+    }
+  }
+  @media (max-width: 560px) {
+    .page {
+      padding: 0.6rem;
+    }
+    .visa {
+      width: 100%;
+      padding: 0.7rem 0.3rem;
+      font-size: 0.75rem;
+    }
+    .visa b {
+      font-size: 1.6rem;
+    }
+    .visa time {
+      font-size: 0.7rem;
+    }
+    .round,
+    .last .round {
+      width: 100%;
+      padding: 0;
+    }
+    .last {
+      padding: 0.4rem;
+    }
+    .last .round span:nth-of-type(n + 2),
+    .identity .photo {
+      display: none;
+    }
+    .identity {
+      grid-template-columns: 1fr;
+    }
+    .mrz {
+      font-size: 0.7rem;
+    }
+  }
+</style>

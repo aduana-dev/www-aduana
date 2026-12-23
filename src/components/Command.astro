@@ -1,0 +1,50 @@
+---
+interface Props {
+  code: string
+  label: string
+}
+const { code, label } = Astro.props
+---
+
+<div class="command">
+  <pre aria-label={label}><code>{code}</code></pre>
+  <button type="button" data-copy={code}>Copy</button>
+</div>
+
+<style>
+  .command {
+    display: flex;
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.9rem 0.9rem 0.9rem 1.15rem;
+    border-radius: 10px;
+    background: var(--code-bg, var(--crust));
+    color: var(--code-ink, var(--text));
+  }
+  pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding-block: 0.3rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    font: 450 0.9rem/1.7 var(--mono);
+  }
+  code {
+    font: inherit;
+  }
+  button {
+    flex: none;
+    min-width: 4.6rem;
+    padding: 0.45rem 0.7rem;
+    border: 0;
+    border-radius: 7px;
+    background: color-mix(in oklab, currentColor 14%, transparent);
+    color: inherit;
+    font: 550 0.85rem/1.2 var(--sans);
+    cursor: pointer;
+  }
+  button:hover {
+    background: color-mix(in oklab, currentColor 24%, transparent);
+  }
+</style>

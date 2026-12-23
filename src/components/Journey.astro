@@ -1,0 +1,190 @@
+---
+import { docs } from "../config"
+
+const steps = [
+  {
+    title: "Your app arrives as a branch, or as an image.",
+    body: "Point aduana at a Git branch and every push is built next to where your apps run. Already have an image? Bring that instead.",
+    link: ["How repos are built", "user-guide/apps-from-repos/"],
+  },
+  {
+    title: "It goes through the scanner.",
+    body: "Known vulnerabilities and leaked secrets are found before the image ships. If it fails the gate it is held, and you see why. Images already running are checked again every six hours.",
+    link: ["What the gate checks", "user-guide/security/"],
+  },
+  {
+    title: "Someone else signs it off.",
+    body: "Turn on approval for an environment and a deploy becomes a request. By default, nobody can approve their own.",
+    link: ["Set up approvals", "user-guide/approvals/"],
+  },
+  {
+    title: "It gets sealed for one cluster.",
+    body: "Each deploy is signed, and its secrets are encrypted so only the cluster it is meant for can open them. Forged, replayed or misaddressed deploys are refused.",
+    link: ["How deploys are signed", "operator/architecture/agent-protocol/"],
+  },
+  {
+    title: "Your cluster comes out to get it.",
+    body: "A small agent inside the cluster dials out to aduana. Nothing ever connects in, so the cluster can sit behind a firewall with no inbound ports open.",
+    link: ["How clusters connect", "operator/deployment/register-a-cluster/"],
+  },
+]
+
+const slip = [
+  ["Image", "acme/api:1.4.2"],
+  ["Scan", "Nothing blocked"],
+  ["Approved by", "leo"],
+  ["Sealed for", "staging"],
+  ["Status", "Running"],
+]
+---
+
+<section class="journey" data-scene="journey" aria-label="What happens after you press Deploy">
+  <div class="desk" aria-hidden="true">
+    <div class="slip" data-slip>
+      <p>Declaration for <b>api</b></p>
+      <dl>
+        {slip.map(([k, v], i) => <div style={`--n:${i}`}><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+  {
+    steps.map((s) => (
+      <article data-step>
+        <div class="view">
+          <div class="copy">
+            <h2>{s.title}</h2>
+            <p>{s.body}</p>
+            <a class="link" href={docs(s.link[1])}>{s.link[0]}</a>
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .journey {
+    position: relative;
+  }
+  article {
+    height: 200svh;
+  }
+  article:last-child {
+    height: 280svh;
+  }
+  .view {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: end;
+    height: 100svh;
+    padding: 0 var(--gutter) clamp(2rem, 9svh, 5.5rem);
+  }
+  .copy {
+    max-width: 33rem;
+  }
+  h2 {
+    font-size: clamp(2.2rem, 4.2vw, 4rem);
+  }
+  p {
+    max-width: 30rem;
+    margin: 1.1rem 0 1.3rem;
+  }
+  /* The last stop is in daylight: Latte ink on the Latte sky the scene has faded to. */
+  :global([data-ready]) article:last-child {
+    --text: #4c4f69;
+    --subtext: #4c4f69;
+    --blue: #1e66f5;
+    color: var(--text);
+  }
+  :global([data-ready]) .copy {
+    opacity: 0;
+    translate: 0 1.5rem;
+    transition:
+      opacity 0.35s,
+      translate 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+      visibility 0s 0.35s;
+    visibility: hidden;
+  }
+  :global([data-ready]) article[data-active] .copy {
+    opacity: 1;
+    translate: 0;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .desk {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .slip {
+    position: sticky;
+    top: calc(100svh - 19rem);
+    width: 17.5rem;
+    margin: 0 var(--gutter) 3.5rem auto;
+    padding: 1.1rem 1.25rem 1.2rem;
+    rotate: 2.5deg;
+    background: #eff1f5;
+    color: #4c4f69;
+    box-shadow:
+      0 1px 0 #ccd0da,
+      0 18px 40px -12px rgb(17 17 27 / 0.55);
+    font-size: 0.875rem;
+  }
+  .slip p {
+    margin: 0 0 0.6rem;
+    font: 600 1.05rem/1.3 var(--display);
+    color: inherit;
+  }
+  .slip b {
+    font-weight: 800;
+  }
+  .slip dl {
+    margin: 0;
+  }
+  .slip dl div {
+    display: grid;
+    grid-template-columns: 5.6rem 1fr;
+    padding: 0.32rem 0;
+    border-top: 1px solid #ccd0da;
+  }
+  .slip dt {
+    color: #5c5f77;
+  }
+  .slip dd {
+    --on: clamp(0, var(--filled, 0) - var(--n), 1);
+    margin: 0;
+    overflow: hidden;
+    font: 500 0.8rem/1.6 var(--mono);
+    letter-spacing: -0.04em;
+    white-space: nowrap;
+    color: #1e66f5;
+    opacity: var(--on);
+    clip-path: inset(0 calc(100% * (1 - var(--on))) 0 0);
+    transition:
+      clip-path 0.5s steps(14),
+      opacity 0.05s;
+  }
+  :global(:root:not([data-ready])) .slip {
+    display: none;
+  }
+
+  @media (max-width: 800px) {
+    .slip {
+      display: none;
+    }
+    .copy {
+      padding: 1.4rem 1.3rem;
+      margin-inline: -0.4rem;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--base) 90%, transparent);
+    }
+    :global([data-ready]) article:last-child {
+      --base: #eff1f5;
+    }
+    .view {
+      padding-bottom: 1.5rem;
+    }
+  }
+</style>

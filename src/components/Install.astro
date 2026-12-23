@@ -1,0 +1,122 @@
+---
+import { docs, GITHUB } from "../config"
+import Command from "./Command.astro"
+import Mark from "./Mark.astro"
+---
+
+<section class="install" id="install">
+  <div class="copy">
+    <h2>Run your own customs house.</h2>
+    <p>With Docker running, this starts the whole stack on your machine at localhost:5173.</p>
+    <Command label="Run aduana locally" code={`git clone ${GITHUB}.git\ncd aduana\nmake watch`} />
+    <p>
+      For real use, install it with the <a href={docs("operator/deployment/helm/")}>Helm chart</a>. You bring a Kubernetes
+      cluster, a PostgreSQL database and your identity provider. aduana keeps no passwords.
+    </p>
+    <div class="actions">
+      <a class="button" href={docs("user-guide/getting-started/")}>Ship your first app</a>
+      <a class="link" href={GITHUB}>Read the source</a>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true"><Mark class="seal" /></div>
+</section>
+
+<footer>
+  <a class="brand" href="#top"><Mark />aduana</a>
+  <nav aria-label="Footer">
+    <a href={docs()}>Docs</a>
+    <a href={docs("operator/security/checks/")}>Security reviews</a>
+    <a href={docs("faq/")}>FAQ</a>
+    <a href={`${GITHUB}/releases`}>Releases</a>
+    <a href={GITHUB}>GitHub</a>
+  </nav>
+</footer>
+
+<style>
+  .install {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    padding: clamp(6rem, 18vh, 11rem) var(--gutter) clamp(5rem, 14vh, 9rem);
+    background: var(--base);
+    overflow: clip;
+  }
+  .copy {
+    min-width: 0;
+  }
+  .copy > p {
+    margin: 1.3rem 0;
+  }
+  .copy > p a {
+    color: var(--text);
+    text-underline-offset: 0.2em;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem 1.8rem;
+    margin-top: 2rem;
+  }
+  .scene {
+    perspective: 1200px;
+  }
+  .scene :global(.seal) {
+    display: block;
+    width: min(100%, 34rem);
+    margin-inline: auto;
+    transform: rotateX(38deg) rotateZ(14deg);
+    filter: drop-shadow(0 6px 0 #45619a) drop-shadow(0 26px 22px rgb(0 0 0 / 0.45));
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scene {
+        view-timeline: --seal;
+      }
+      .scene :global(.seal) {
+        animation: press linear both;
+        animation-timeline: --seal;
+        animation-range: entry 10% cover 50%;
+      }
+    }
+  }
+  @keyframes press {
+    from {
+      transform: translateY(-45%) rotateX(74deg) rotateZ(-150deg) scale(1.25);
+    }
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding: 2rem var(--gutter) 2.5rem;
+    background: var(--mantle);
+  }
+  footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.8rem;
+  }
+  footer nav a {
+    padding-block: 0.4rem;
+    color: var(--subtext);
+    text-decoration: none;
+  }
+  footer nav a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  @media (max-width: 1000px) {
+    .install {
+      grid-template-columns: 1fr;
+    }
+    .scene :global(.seal) {
+      width: min(80%, 22rem);
+    }
+  }
+</style>
