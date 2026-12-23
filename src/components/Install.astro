@@ -7,8 +7,12 @@ import Mark from "./Mark.astro"
 <section class="install" id="install">
   <div class="copy">
     <h2>Run your own customs house.</h2>
-    <p>With Docker running, this starts the whole stack on your machine at localhost:5173.</p>
-    <Command label="Run aduana locally" code={`git clone ${GITHUB}.git\ncd aduana\nmake watch`} />
+    <p>
+      This tries aduana on your own machine, inside two microVMs, and opens it at localhost:9080. You
+      need <a href="https://microsandbox.dev">microsandbox</a> first. The <a href={docs("operator/deployment/quick-install/")}>quick
+      install guide</a> covers signing in and removing it.
+    </p>
+    <Command label="Run aduana locally" code={`curl -fsSL ${docs("quick-install.sh")} | bash`} />
     <p>
       For real use, install it with the <a href={docs("operator/deployment/helm/")}>Helm chart</a>. You bring a Kubernetes
       cluster, a PostgreSQL database and your identity provider. aduana keeps no passwords.
