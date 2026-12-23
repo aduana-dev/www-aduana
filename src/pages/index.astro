@@ -16,7 +16,9 @@ import "../styles/global.css"
 const title = "aduana: every deploy clears customs"
 const description =
   "A self-hosted developer platform. Draw your apps on a canvas and press Deploy. aduana scans the image, gets the sign-off, seals it, and hands it to your cluster."
-const image = new URL("/og.jpg", Astro.site)
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/")
+const page = new URL(base, Astro.site)
+const image = new URL("og.jpg", page)
 
 const face = (name: string, url: string, weight: string) =>
   `@font-face{font-family:"${name}";src:url(${url}) format("woff2");font-weight:${weight};font-display:swap}`
@@ -30,13 +32,13 @@ const faces = face("Geist", geistUrl, "100 900") + face("Geist Mono", monoUrl, "
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={Astro.site} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={page} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <meta name="theme-color" content="#1e1e2e" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={Astro.site} />
+    <meta property="og:url" content={page} />
     <meta property="og:image" content={image} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href={displayUrl} as="font" type="font/woff2" crossorigin />

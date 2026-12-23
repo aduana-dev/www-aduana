@@ -28,3 +28,7 @@ pnpm build    # type-checks, then writes dist/
 `public/scene.avif` and `public/og.jpg` are captures of the hero. Take them again if it changes.
 
 The display face is Archivo (OFL), cut down to one width and the Latin characters the page uses.
+
+## Deploy
+
+Every push to `main` is published to GitHub Pages by `.github/workflows/pages.yml`. The workflow reads the address from the repository's Pages settings, so moving to a custom domain needs no change here.
