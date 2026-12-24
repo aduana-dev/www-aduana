@@ -8,9 +8,9 @@ import Mark from "./Mark.astro"
   <div class="copy">
     <h2>Run your own customs house.</h2>
     <p>
-      This tries aduana on your own machine, inside two microVMs, and opens it at localhost:9080. You
-      need <a href="https://microsandbox.dev">microsandbox</a> first. The <a href={docs("operator/deployment/quick-install/")}>quick
-      install guide</a> covers signing in and removing it.
+      This tries aduana on your own machine, inside two virtual machines, and opens it at localhost:9080. You
+      need <a href={docs("operator/deployment/quick-install/#install-lima")}>Lima</a> 2.0 or later and about 20 GB of free disk.
+      The <a href={docs("operator/deployment/quick-install/")}>quick install guide</a> covers signing in and removing it.
     </p>
     <Command label="Run aduana locally" code={`curl -fsSL ${docs("quick-install.sh")} | bash`} />
     <p>
