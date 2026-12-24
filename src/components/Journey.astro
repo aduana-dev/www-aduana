@@ -13,9 +13,9 @@ const steps = [
     link: ["What the gate checks", "user-guide/security/"],
   },
   {
-    title: "Someone else signs it off.",
-    body: "Turn on approval for an environment and a deploy becomes a request. By default, nobody can approve their own.",
-    link: ["Set up approvals", "user-guide/approvals/"],
+    title: "You review it before it ships.",
+    body: "Edits on the canvas wait until you deploy them. Compare each old value with the new one, drop what you don't want, and ship the rest together. You can also require a second person to approve.",
+    link: ["How deploys work", "user-guide/deployments/#deploy-changes"],
   },
   {
     title: "It gets sealed for one cluster.",
@@ -32,7 +32,7 @@ const steps = [
 const slip = [
   ["Image", "acme/api:1.4.2"],
   ["Scan", "Nothing blocked"],
-  ["Approved by", "leo"],
+  ["Deployed by", "maya"],
   ["Sealed for", "staging"],
   ["Status", "Running"],
 ]

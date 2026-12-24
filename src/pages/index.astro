@@ -8,14 +8,12 @@ import Floors from "../components/Floors.astro"
 import Hero from "../components/Hero.astro"
 import Install from "../components/Install.astro"
 import Journey from "../components/Journey.astro"
-import Mark from "../components/Mark.astro"
 import Passport from "../components/Passport.astro"
-import { docs, GITHUB } from "../config"
 import "../styles/global.css"
 
 const title = "aduana: every deploy clears customs"
 const description =
-  "A self-hosted developer platform. Draw your apps on a canvas and press Deploy. aduana scans the image, gets the sign-off, seals it, and hands it to your cluster."
+  "A self-hosted developer platform. Draw your apps on a canvas and press Deploy. aduana scans the image, seals the deploy, and hands it to your cluster."
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/")
 const page = new URL(base, Astro.site)
 const image = new URL("og.jpg", page)
@@ -50,14 +48,6 @@ const faces = face("Geist", geistUrl, "100 900") + face("Geist Mono", monoUrl, "
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <canvas id="scene" aria-hidden="true"></canvas>
-    <header class="top">
-      <a class="brand" href="#top"><Mark />aduana</a>
-      <nav aria-label="Main">
-        <a href="#canvas">Canvas</a>
-        <a href={docs()}>Docs</a>
-        <a href={GITHUB}>GitHub</a>
-      </nav>
-    </header>
     <main id="main">
       <Hero />
       <Canvas />

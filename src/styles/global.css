@@ -115,31 +115,6 @@ p {
   width: 2.35rem;
   translate: 0 0.05em;
 }
-.top {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.95rem var(--gutter);
-  background: var(--base);
-}
-.top nav {
-  display: flex;
-  gap: clamp(1rem, 2.4vw, 2.2rem);
-}
-.top nav a {
-  padding-block: 0.5rem;
-  color: var(--text);
-  font-weight: 500;
-  text-decoration: none;
-}
-.top nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
 
 /* Presses in like the stamp does. */
 .button {
@@ -204,11 +179,6 @@ p {
   }
 }
 
-@media (max-width: 560px) {
-  .top nav a:first-child {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
